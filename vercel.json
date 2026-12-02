@@ -19,6 +19,14 @@
     {
       "source": "/katiamargaridaorganizer/",
       "destination": "/katia/index.html"
+    },
+    {
+      "source": "/nitarleguedes",
+      "destination": "/nitarle/index.html"
+    },
+    {
+      "source": "/nitarleguedes/",
+      "destination": "/nitarle/index.html"
     }
   ]
 }
