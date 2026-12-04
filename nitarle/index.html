@@ -529,7 +529,7 @@ footer b{color:var(--ink)}
 <script>
 /* ===== Configuração ===== */
 const WHATS = '5592981294343'; // WhatsApp da Nitarle
-const CAPTA_URL = '';          // endpoint do Capta (preencher na integração)
+const CAPTA_URL = '/api/nitarle-lead'; // entrega o contato ao espaço da Nitarle no Capta
 
 document.documentElement.classList.add('js');
 addEventListener('load',()=>document.body.classList.add('loaded'));
@@ -628,7 +628,8 @@ function send(nome,w){
   const txt=`Olá, Dra. Nitarle! Vim pelo site.\n\n*Nome:* ${nome}\n*Situação:* ${D.tipo}\n*Detalhe:* ${D.perfil}${org?`\n*Órgão/empresa:* ${org}`:''}${rel?`\n\n*O que aconteceu:* ${rel}`:''}`;
   waLink='https://wa.me/'+WHATS+'?text='+encodeURIComponent(txt);
   const p=new URLSearchParams(location.search);
-  const lead={nome,whatsapp:w,tipo:D.tipo,perfil:D.perfil,orgao:org,relato:rel,origem:'site',utm_source:p.get('utm_source')||'',utm_campaign:p.get('utm_campaign')||'',utm_content:p.get('utm_content')||''};
+  const g=k=>p.get(k)||'';
+  const lead={nome,whatsapp:w,tipo:D.tipo,perfil:D.perfil,orgao:org,relato:rel,pagina:location.href.slice(0,300),utm:{utm_source:g('utm_source'),utm_medium:g('utm_medium'),utm_campaign:g('utm_campaign'),utm_content:g('utm_content'),utm_term:g('utm_term'),fbclid:g('fbclid'),gclid:g('gclid'),referrer:document.referrer||'',landing:location.href.slice(0,500)}};
   try{if(CAPTA_URL)navigator.sendBeacon?navigator.sendBeacon(CAPTA_URL,new Blob([JSON.stringify(lead)],{type:'application/json'})):fetch(CAPTA_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lead),keepalive:true})}catch(e){}
   try{window.fbq&&fbq('track','Lead',{content_name:D.tipo})}catch(e){}
   try{window.gtag&&gtag('event','generate_lead',{tipo:D.tipo})}catch(e){}
