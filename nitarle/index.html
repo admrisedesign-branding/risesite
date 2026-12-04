@@ -604,9 +604,25 @@ nextB.onclick=()=>{
     send(nome,w);return}
   go(step+1)};
 backB.onclick=()=>go(Math.max(1,step-1));
+/* mensagem pronta do WhatsApp, escrita como a pessoa falaria */
+function msgWA(nome,org,rel){
+  const o=org?org.replace(/[.\s]+$/,''):'',p=D.perfil,t=D.tipo;let sit='';
+  if(t==='Servidor(a) público(a)'){
+    const area={'Militar':'na área militar','Professor(a)':'na educação, como professor(a)','Saúde':'na área da saúde'}[p];
+    sit='Trabalho no serviço público'+(area?', '+area:'')+(o?' ('+o+')':'')+'.';
+  }else if(t==='Consumidor(a)'){
+    const m={'Energia elétrica':'Tive um problema com a conta de energia','Água':'Tive um problema com a conta de água','Telefone ou internet':'Tive um problema com o meu telefone ou internet','Banco ou cartão':'Tive um problema com banco ou cartão','Nome negativado':'Meu nome foi negativado','Outra empresa':'Tive um problema com uma empresa'}[p]||'Tive um problema como consumidor(a)';
+    sit=m+(o?' ('+o+')':'')+'.';
+  }else{
+    const m={'Quero tirar uma dúvida':'Queria tirar uma dúvida','Tenho um processo em andamento':'Tenho um processo em andamento'}[p]||'Queria falar sobre um assunto';
+    sit=m+(o?' ('+o+')':'')+'.';
+  }
+  const r=rel?' '+rel.replace(/\s+/g,' ').trim().replace(/([^.!?])$/,'$1.'):'';
+  return `Olá, Dra. Nitarle! Vim pelo site e queria conversar sobre o meu caso. Me chamo ${nome}. ${sit}${r}\n\nVocê conseguiria analisar o meu caso?`;
+}
 function send(nome,w){
   const org=document.getElementById('orgao').value.trim(),rel=document.getElementById('relato').value.trim();
-  const txt=`Olá, Dra. Nitarle! Vim pelo site e queria conversar sobre o meu caso.\n\n*Nome:* ${nome}\n*Sou:* ${D.tipo}${D.perfil?` · ${D.perfil}`:''}${org?`\n*Órgão/empresa:* ${org}`:''}${rel?`\n*O que aconteceu:* ${rel}`:''}\n\nPosso te mandar os documentos por aqui?`;
+  const txt=msgWA(nome,org,rel);
   waLink='https://wa.me/'+WHATS+'?text='+encodeURIComponent(txt);
   const p=new URLSearchParams(location.search);
   const g=k=>p.get(k)||'';
