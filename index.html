@@ -574,6 +574,84 @@ body{font-weight:400;letter-spacing:-.005em}
 }
 </style>
 
+<style id="sfx2-css">
+/* ===== Seções com personalidade própria (dez/2026) ===== */
+:root{--cream:#F6EFE6;--ink:#1D1A17;--ink2:rgba(29,26,23,.64);--peach:#FFD9BF;--burnt:#D1500F}
+/* faixa de serviços vira uma faixa laranja inclinada */
+.band{background:linear-gradient(90deg,#D1500F,#FF7A2E 55%,#FF9A63)!important;border:0!important;rotate:-2deg;margin:30px -40px;padding:22px 0!important;box-shadow:0 30px 60px -30px rgba(209,80,15,.7);z-index:3}
+.band .bitem{color:#fff;font-size:15px;font-weight:700;letter-spacing:.14em}
+.band .bitem::after{background:#fff;opacity:.8;width:6px;height:6px}
+/* PROBLEMA: seção clara, cards que se empilham um na frente do outro */
+#problema{background:radial-gradient(800px 600px at 100% 0%,rgba(255,154,99,.45),transparent 65%),radial-gradient(700px 600px at 0% 100%,rgba(255,217,191,.9),transparent 65%),var(--cream)!important;color:var(--ink)}
+#problema .stitle,#problema .eye{color:var(--ink)}#problema .eye{color:var(--burnt)}#problema .eye::before,#problema .eye::after{background:var(--burnt)}
+#problema .sdesc{color:var(--ink2)}
+#problema .prob-grid{display:block!important;overflow:visible!important;max-width:640px;margin:20px auto 0!important;padding:0!important;gap:0}
+#problema .prob-grid+.grid-nav,#metodo .grid-nav{display:none!important}
+#problema .pcard{position:sticky!important;top:calc(96px + var(--i,0)*22px);flex:none!important;max-width:none!important;margin:0 0 34px;min-height:300px;border:0!important;border-radius:30px!important;padding:46px 42px 44px!important;background:#fff;color:var(--ink);box-shadow:0 40px 90px -40px rgba(143,44,2,.55),0 2px 0 rgba(255,255,255,.8) inset;transform-origin:50% 0;opacity:1!important;filter:none!important}
+#problema .pcard:nth-child(even){background:linear-gradient(150deg,#FF9A5C,#D1500F 60%,#B5450D);color:#fff}
+#problema .pcard::after{display:none}
+#problema .pcard .pnum{font-size:72px;font-weight:800;letter-spacing:-.05em;line-height:1;margin-bottom:22px;color:var(--burnt)}
+#problema .pcard:nth-child(even) .pnum{color:#FFE7D4}
+#problema .pcard .ptit{font-size:32px;line-height:1.08;letter-spacing:-.03em;font-weight:700}
+#problema .pcard .pdesc{font-size:18px;line-height:1.6;color:inherit;opacity:.75;margin-top:6px}
+#problema .pbanner{background:var(--ink)!important;border:0!important;border-radius:30px!important;margin-top:60px;color:#fff;box-shadow:0 40px 80px -40px rgba(29,26,23,.6)}
+/* MÉTODO: a rolagem da página passa as cinco etapas na horizontal */
+#metodo .m-pin{position:relative;max-width:none!important;padding:0!important}
+#metodo .m-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:34px}
+#metodo .mgrid{display:flex!important;overflow:visible!important;width:max-content;gap:24px!important;margin:0!important;padding:0 max(24px,calc(50vw - 230px))!important;scroll-snap-type:none!important;will-change:transform}
+#metodo .mgrid>.mcard{flex:0 0 min(460px,80vw)!important;max-width:none!important;min-height:min(460px,58vh);border-radius:30px!important;padding:40px 38px!important;background:linear-gradient(160deg,#21150f,#140c08)!important;border:1.5px solid rgba(255,122,46,.22)!important;opacity:1!important;display:flex;flex-direction:column;transition:background .6s,border-color .6s,box-shadow .6s,scale .6s cubic-bezier(.2,.7,.2,1)!important;scale:.92}
+#metodo .mcard .mnum{width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important;font-size:130px!important;line-height:.8;font-weight:800;letter-spacing:-.06em;color:transparent!important;-webkit-text-stroke:2px #FF7A2E;margin:0 0 auto!important;padding-bottom:30px;justify-content:flex-start!important}
+#metodo .mcard .mtit{font-size:42px!important;letter-spacing:-.04em;font-weight:800}
+#metodo .mcard .mdesc{font-size:17px!important;line-height:1.6}
+#metodo .mcard.m-on{scale:1;background:linear-gradient(155deg,#FF9A5C,#D1500F 55%,#8F2C02)!important;border-color:transparent!important;box-shadow:0 50px 100px -40px rgba(209,80,15,.8)}
+#metodo .mcard.m-on .mnum{color:#fff!important;-webkit-text-stroke:0}
+#metodo .mcard.m-on .mdesc{color:rgba(255,255,255,.88)!important}
+#metodo .mcard.m-on .mtag{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:#fff}
+#metodo .mcard .mcard-line{display:none}
+.m-prog{display:flex;justify-content:center;gap:10px;padding:0 24px}
+.m-prog span{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--dr);padding:8px 14px;border-radius:99px;border:1px solid var(--bd);transition:all .4s}
+.m-prog span.on{background:var(--or);color:#fff;border-color:var(--or)}
+@media(max-width:860px){.m-prog span{font-size:0;width:28px;height:6px;padding:0;border-radius:6px}.m-prog span.on{width:48px}}
+/* PROJETO: seção laranja, card branco, itens entram um a um */
+#projeto{background:radial-gradient(900px 700px at 80% 0%,#FF9A5C,transparent 60%),radial-gradient(900px 800px at 0% 100%,#8F2C02,transparent 60%),linear-gradient(160deg,#D1500F,#B5450D)!important}
+#projeto .eye{color:#FFE7D4}#projeto .eye::before,#projeto .eye::after{background:#FFE7D4}
+#projeto .sdesc{color:rgba(255,255,255,.82)}
+#projeto .stitle .acc,#projeto .stitle .acc .w,#projeto .stitle .acc .w>span{background:none!important;-webkit-text-fill-color:#FFE7D4!important;color:#FFE7D4!important}
+#projeto .proj-card{background:var(--cream)!important;border:0!important;color:var(--ink);box-shadow:0 60px 120px -50px rgba(60,15,0,.8);transform-origin:50% 100%}
+#projeto .proj-card::before,#projeto .proj-glow{display:none}
+#projeto .proj-title,#projeto .proj-price{color:var(--ink)}
+#projeto .proj-desc,#projeto .proj-note,#projeto .proj-items li{color:var(--ink2)}
+#projeto .proj-items li{opacity:0;translate:-24px 0;transition:opacity .5s,translate .6s cubic-bezier(.2,.7,.2,1)}
+#projeto .proj-card.in .proj-items li{opacity:1;translate:0 0}
+#projeto .proj-card.in .proj-items li:nth-child(1){transition-delay:.25s}#projeto .proj-card.in .proj-items li:nth-child(2){transition-delay:.4s}#projeto .proj-card.in .proj-items li:nth-child(3){transition-delay:.55s}#projeto .proj-card.in .proj-items li:nth-child(4){transition-delay:.7s}#projeto .proj-card.in .proj-items li:nth-child(5){transition-delay:.85s}#projeto .proj-card.in .proj-items li:nth-child(6){transition-delay:1s}
+/* SOBRE: seção clara com fotos em parallax */
+#sobre{background:radial-gradient(800px 600px at 0% 0%,rgba(255,217,191,.9),transparent 60%),var(--cream)!important;color:var(--ink)}
+#sobre .stitle{color:var(--ink)}#sobre .eye{color:var(--burnt)}
+#sobre .acard{background:#fff!important;border:0!important;box-shadow:0 40px 90px -45px rgba(143,44,2,.5)}
+#sobre .acard .aphoto{scale:var(--ps,1.08);transform-origin:50% 100%;transition:none}
+#sobre .acard{overflow:hidden}
+#sobre .aname,#sobre .atext h3{color:var(--ink)}
+#sobre .arole{color:var(--burnt)}
+#sobre .abio,#sobre .atext p{color:var(--ink2)}
+#sobre .atext strong{color:var(--ink)!important}
+#sobre .chip{background:var(--peach);color:#8F2C02;border-color:transparent}
+#sobre .btn-ol,#sobre .btn-g{color:var(--ink);border-color:rgba(29,26,23,.25)}
+/* FAQ: pêssego, lista limpa em vez de vidro */
+#faq{background:linear-gradient(180deg,#FFE7D4,#FFC9A3)!important;color:var(--ink)}
+#faq .stitle{color:var(--ink)}#faq .eye{color:var(--burnt)}
+#faq .fgrid{grid-template-columns:1fr!important;max-width:760px;margin:30px auto 0;gap:0!important}
+#faq .fitem{background:transparent!important;border:0!important;border-bottom:1.5px solid rgba(29,26,23,.16)!important;border-radius:0!important;padding:28px 4px!important}
+#faq .fitem .fq{font-size:22px;color:var(--ink)}
+#faq .fitem .fa{color:var(--ink2);font-size:16px}
+#faq .fitem .fic{border-color:rgba(29,26,23,.3);color:var(--ink)}
+#faq .fitem.open .fic{background:var(--ink);border-color:var(--ink);color:#fff}
+#faq .fitem.reveal:not(.in){translate:-40px 0}#faq .fitem.reveal:nth-child(even):not(.in){translate:40px 0}
+/* CONTATO: letreiro gigante que corre com a rolagem */
+#contato{background:radial-gradient(900px 700px at 50% 120%,rgba(209,80,15,.7),transparent 65%),var(--bg)!important}
+.c-marq{position:absolute;left:0;top:86%;white-space:nowrap;font-size:clamp(120px,22vw,300px);font-weight:800;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px rgba(255,122,46,.2);translate:calc(var(--cm,0)*-1px) -50%;pointer-events:none;z-index:0;line-height:1}
+@media (prefers-reduced-motion:reduce){#problema .pcard{position:relative!important;top:auto}.c-marq{translate:0 -50%}}
+</style>
+
 </head>
 <body>
 <canvas id="bg"></canvas>
@@ -1412,11 +1490,11 @@ function mfEnviar(f){
   }
   /* 2. elementos com movimento contínuo ligado à rolagem */
   document.querySelectorAll('.stitle,.sdesc,.eye').forEach(function(e){e.classList.add('sfx-par')});
-  document.querySelectorAll('.pbanner').forEach(function(e){e.classList.add('sfx-sc')});
+  
   var hero=document.getElementById('hero'), bar=document.getElementById('sfx-bar'), band=document.querySelector('.band');
-  var SEL='.pcard,.mcard,.port-item,.site-card,.fitem,.hcard';
+  var SEL='.port-item,.site-card,.hcard';
   var cards=[].slice.call(document.querySelectorAll(SEL));
-  var rails=[].slice.call(document.querySelectorAll('.prob-grid,.mgrid,.port-grid,.sites-grid'));
+  var rails=[].slice.call(document.querySelectorAll('.port-grid,.sites-grid'));
   var mob=matchMedia('(max-width:860px)');
   /* carrosséis do celular: quem rola a página também avança os cards, até a pessoa arrastar com o dedo */
   var touched=new WeakMap();
@@ -1451,6 +1529,52 @@ function mfEnviar(f){
   var q=false;function tick(){if(q)return;q=true;requestAnimationFrame(function(){q=false;frame()})}
   addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);
   rails.forEach(function(r){r.addEventListener('scroll',tick,{passive:true})});
+  frame();
+})();
+</script>
+
+<script id="sfx2-js">
+/* Seções com movimento próprio, todas guiadas pela rolagem (mouse ou dedo) */
+(function(){
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* problema: cards empilhados */
+  var pc=[].slice.call(document.querySelectorAll('#problema .pcard'));
+  pc.forEach(function(c,i){c.style.setProperty('--i',i);c.classList.add('in')});
+  /* método: monta o trilho fixo */
+  var mg=document.querySelector('#metodo .mgrid'), host=mg&&mg.parentElement, stick=null, prog=null, mc=[];
+  if(mg&&!rm){
+    host.classList.add('m-pin'); stick=document.createElement('div'); stick.className='m-stick';
+    host.insertBefore(stick,mg); stick.appendChild(mg);
+    mc=[].slice.call(mg.children); mc.forEach(function(c){c.classList.add('in')});
+    prog=document.createElement('div'); prog.className='m-prog';
+    prog.innerHTML=mc.map(function(c){var t=c.querySelector('.mtit');return '<span>'+(t?t.textContent:'')+'</span>'}).join('');
+    stick.appendChild(prog);
+  }
+  function sizeM(){ if(!stick)return; var dist=Math.max(0,mg.scrollWidth-innerWidth); host.style.height=(innerHeight+dist+innerHeight*.15)+'px'; host.dataset.dist=dist }
+  sizeM();
+  /* projeto: itens entram quando o card aparece */
+  var pj=document.querySelector('#projeto .proj-card');
+  /* contato: letreiro */
+  var ct=document.getElementById('contato'), mq=null;
+  if(ct){mq=document.createElement('div');mq.className='c-marq';mq.setAttribute('aria-hidden','true');mq.textContent='vamos conversar · vamos conversar · vamos conversar · ';ct.insertBefore(mq,ct.firstChild)}
+  var ph=[].slice.call(document.querySelectorAll('#sobre .aphoto'));
+  function frame(){
+    var vh=innerHeight;
+    /* pilha: quem está por baixo encolhe e escurece */
+    pc.forEach(function(c,i){var n=pc[i+1];if(!n){c.style.scale='';c.style.filter='';return}
+      var r=c.getBoundingClientRect(),nr=n.getBoundingClientRect(),p=Math.max(0,Math.min(1,1-(nr.top-r.top)/Math.max(1,r.height)));
+      c.style.scale=(1-p*.06).toFixed(4);c.style.filter=p>0.01?'brightness('+(1-p*.12).toFixed(3)+')':''});
+    if(stick){var hr=host.getBoundingClientRect(),dist=+host.dataset.dist||0,run=Math.max(1,host.offsetHeight-vh),p=Math.max(0,Math.min(1,-hr.top/run));
+      mg.style.transform='translate3d('+(-p*dist).toFixed(1)+'px,0,0)';
+      var mid=innerWidth/2,best=0,bd=1e9;mc.forEach(function(c,i){var r=c.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<bd){bd=d;best=i}});
+      mc.forEach(function(c,i){c.classList.toggle('m-on',i===best)});[].forEach.call(prog.children,function(s,i){s.classList.toggle('on',i===best)})}
+    if(pj&&!rm){var r=pj.getBoundingClientRect(),q=Math.max(0,Math.min(1,(vh-r.top)/(vh*.6)));pj.style.transform='perspective(1400px) rotateX('+((1-q)*14).toFixed(2)+'deg) translateY('+((1-q)*60).toFixed(1)+'px)';if(q>.55)pj.classList.add('in')}
+    ph.forEach(function(im){var r=im.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;var q=Math.max(0,Math.min(1,(vh-r.top)/(vh+r.height)));im.style.setProperty('--ps',(1.16-q*.16).toFixed(3))});
+    if(mq&&!rm){var cr=ct.getBoundingClientRect();mq.style.setProperty('--cm',((vh-cr.top)*.6).toFixed(1))}
+  }
+  var q=false;function tick(){if(q)return;q=true;requestAnimationFrame(function(){q=false;frame()})}
+  addEventListener('scroll',tick,{passive:true});addEventListener('resize',function(){sizeM();tick()});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){sizeM();tick()});
   frame();
 })();
 </script>
