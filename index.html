@@ -598,7 +598,7 @@ body{font-weight:400;letter-spacing:-.005em}
 /* MÉTODO: a rolagem da página passa as cinco etapas na horizontal */
 #metodo .m-pin{position:relative;max-width:none!important;padding:0!important}
 #metodo .m-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:34px}
-#metodo .mgrid{display:flex!important;overflow:visible!important;width:max-content;gap:24px!important;margin:0!important;padding:0 max(24px,calc(50vw - 230px))!important;scroll-snap-type:none!important;will-change:transform}
+#metodo .mgrid{display:flex!important;overflow:visible!important;width:max-content;gap:24px!important;margin:0!important;padding:0!important;scroll-snap-type:none!important;will-change:transform}
 #metodo .mgrid>.mcard{flex:0 0 min(460px,80vw)!important;max-width:none!important;min-height:min(460px,58vh);border-radius:30px!important;padding:40px 38px!important;background:linear-gradient(160deg,#21150f,#140c08)!important;border:1.5px solid rgba(255,122,46,.22)!important;opacity:1!important;display:flex;flex-direction:column;transition:background .6s,border-color .6s,box-shadow .6s,scale .6s cubic-bezier(.2,.7,.2,1)!important;scale:.92}
 #metodo .mcard .mnum{width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important;font-size:130px!important;line-height:.8;font-weight:800;letter-spacing:-.06em;color:transparent!important;-webkit-text-stroke:2px #FF7A2E;margin:0 0 auto!important;padding-bottom:30px;justify-content:flex-start!important}
 #metodo .mcard .mtit{font-size:42px!important;letter-spacing:-.04em;font-weight:800}
@@ -664,6 +664,12 @@ footer .foot-in{border-top:1px solid rgba(255,255,255,.06);padding-top:32px}
 .site-info .site-go{grid-column:2;grid-row:1 / span 3;align-self:center;display:inline-flex;align-items:center;gap:8px;background:var(--or);color:#fff;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:12px 20px;border-radius:99px;white-space:nowrap;box-shadow:0 10px 30px -10px rgba(232,83,26,.7);transition:transform .25s}
 .site-card:hover .site-go{transform:translateX(3px)}
 @media(max-width:600px){.site-info .site-go{padding:10px 14px;font-size:11px}}
+</style>
+<style id="sites-lazy-css">
+.site-thumb{position:relative;background:linear-gradient(150deg,#2a1a12,#120c09)}
+.site-thumb iframe{position:relative;z-index:1;transition:opacity .4s}
+.site-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(600px 300px at 50% 0%,rgba(232,83,26,.35),transparent 70%),linear-gradient(150deg,#2a1a12,#120c09);z-index:0}
+.site-ph span{font-size:clamp(22px,3vw,34px);font-weight:700;letter-spacing:-.03em;color:rgba(255,231,212,.85)}
 </style>
 </head>
 <body>
@@ -1507,7 +1513,7 @@ function mfEnviar(f){
   var hero=document.getElementById('hero'), bar=document.getElementById('sfx-bar'), band=document.querySelector('.band');
   var SEL='.port-item,.site-card,.hcard';
   var cards=[].slice.call(document.querySelectorAll(SEL));
-  var rails=[].slice.call(document.querySelectorAll('.port-grid,.sites-grid'));
+  var rails=[].slice.call(document.querySelectorAll('.port-grid'));
   var mob=matchMedia('(max-width:860px)');
   /* carrosséis do celular: quem rola a página também avança os cards, até a pessoa arrastar com o dedo */
   var touched=new WeakMap();
@@ -1563,8 +1569,8 @@ function mfEnviar(f){
     prog.innerHTML=mc.map(function(c){var t=c.querySelector('.mtit');return '<span>'+(t?t.textContent:'')+'</span>'}).join('');
     stick.appendChild(prog);
   }
-  function sizeM(){ if(!stick)return; var dist=Math.max(0,mg.scrollWidth-innerWidth); host.style.height=(innerHeight+dist+innerHeight*.15)+'px'; host.dataset.dist=dist }
-  sizeM();
+  var lastW=0;function sizeM(force){ if(!stick)return; if(!force&&innerWidth===lastW)return; lastW=innerWidth; mg.style.transform='none'; var last=mc[mc.length-1],first=mc[0]; var dist=Math.max(0,(last.offsetLeft+last.offsetWidth/2)-(first.offsetLeft+first.offsetWidth/2)); var vh=document.documentElement.clientHeight; host.style.height=(vh+dist)+'px'; host.dataset.dist=dist; host.dataset.vh=vh }
+  sizeM(true);
   /* projeto: itens entram quando o card aparece */
   var pj=document.querySelector('#projeto .proj-card');
   /* contato: letreiro */
@@ -1577,8 +1583,8 @@ function mfEnviar(f){
     pc.forEach(function(c,i){var n=pc[i+1];if(!n){c.style.scale='';c.style.filter='';return}
       var r=c.getBoundingClientRect(),nr=n.getBoundingClientRect(),p=Math.max(0,Math.min(1,1-(nr.top-r.top)/Math.max(1,r.height)));
       c.style.scale=(1-p*.06).toFixed(4);c.style.filter=p>0.01?'brightness('+(1-p*.12).toFixed(3)+')':''});
-    if(stick){var hr=host.getBoundingClientRect(),dist=+host.dataset.dist||0,run=Math.max(1,host.offsetHeight-vh),p=Math.max(0,Math.min(1,-hr.top/run));
-      mg.style.transform='translate3d('+(-p*dist).toFixed(1)+'px,0,0)';
+    if(stick){var hr=host.getBoundingClientRect(),dist=+host.dataset.dist||0,run=Math.max(1,host.offsetHeight-(+host.dataset.vh||vh)),p=Math.max(0,Math.min(1,-hr.top/run)),first=mc[0],off=(innerWidth/2)-(first.offsetLeft+first.offsetWidth/2);
+      mg.style.transform='translate3d('+(off-p*dist).toFixed(1)+'px,0,0)';
       var mid=innerWidth/2,best=0,bd=1e9;mc.forEach(function(c,i){var r=c.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<bd){bd=d;best=i}});
       mc.forEach(function(c,i){c.classList.toggle('m-on',i===best)});[].forEach.call(prog.children,function(s,i){s.classList.toggle('on',i===best)})}
     if(pj&&!rm){var r=pj.getBoundingClientRect(),q=Math.max(0,Math.min(1,(vh-r.top)/(vh*.6)));pj.style.transform='perspective(1400px) rotateX('+((1-q)*14).toFixed(2)+'deg) translateY('+((1-q)*60).toFixed(1)+'px)';if(q>.55)pj.classList.add('in')}
@@ -1587,11 +1593,36 @@ function mfEnviar(f){
   }
   var q=false;function tick(){if(q)return;q=true;requestAnimationFrame(function(){q=false;frame()})}
   addEventListener('scroll',tick,{passive:true});addEventListener('resize',function(){sizeM();tick()});
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){sizeM();tick()});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){sizeM(true);tick()});
   frame();
 })();
 </script>
 
 <script id="sfx3-js">document.querySelectorAll('.site-card .site-info').forEach(function(i){if(i.querySelector('.site-go'))return;var b=document.createElement('span');b.className='site-go';b.setAttribute('data-pt','Ver site →');b.setAttribute('data-en','View site →');b.textContent=(document.documentElement.dataset.lang==='en'?'View site →':'Ver site →');i.appendChild(b)});</script>
+<script id="sites-lazy-js">
+/* Sites: o carrossel tem 15 cards (com as cópias do loop). Carregar 15 sites ao mesmo tempo derrubava o Safari do iPhone.
+   Agora só o card do centro carrega o site (no computador, também os vizinhos); os outros ficam com uma capa leve. */
+(function(){
+  var g=document.querySelector('.sites-grid');if(!g)return;
+  var mob=matchMedia('(max-width:860px)').matches;
+  var frs=[].slice.call(g.querySelectorAll('.site-thumb iframe'));
+  frs.forEach(function(f){f.dataset.src=f.getAttribute('src');f.removeAttribute('src');f.style.opacity=0;f.addEventListener('load',function(){if(f.getAttribute('src'))f.style.opacity=1});
+    var th=f.closest('.site-thumb'),nm=f.closest('.site-card').querySelector('.site-name');
+    if(th&&!th.querySelector('.site-ph')){var ph=document.createElement('div');ph.className='site-ph';ph.innerHTML='<span>'+(nm?nm.textContent:'')+'</span>';th.insertBefore(ph,th.firstChild)}});
+  var inView=false;
+  new IntersectionObserver(function(es){inView=es[0].isIntersecting;upd()},{rootMargin:'200px 0px'}).observe(g);
+  function upd(){
+    var cards=[].slice.call(g.querySelectorAll('.site-card')),c=g.querySelector('.site-card.center');
+    var i=cards.indexOf(c),keep=new Set();
+    if(inView&&i>=0){keep.add(cards[i]);if(!mob){if(cards[i-1])keep.add(cards[i-1]);if(cards[i+1])keep.add(cards[i+1])}}
+    cards.forEach(function(card){var f=card.querySelector('.site-thumb iframe');if(!f)return;
+      if(keep.has(card)){if(!f.getAttribute('src'))f.setAttribute('src',f.dataset.src)}
+      else if(f.getAttribute('src')&&(mob||!inView)){f.removeAttribute('src');f.style.opacity=0}});
+  }
+  var t=null;g.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(upd,250)},{passive:true});
+  new MutationObserver(function(){clearTimeout(t);t=setTimeout(upd,250)}).observe(g,{subtree:true,attributes:true,attributeFilter:['class']});
+  setTimeout(upd,600);
+})();
+</script>
 </body>
 </html>
