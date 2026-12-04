@@ -7,20 +7,24 @@
 //   CAPTA_NITARLE_SLUG          (opcional)    padrão: nitarle-guedes
 //   CAPTA_INGEST_URL            (opcional)    padrão: https://capta.riseagencia.com/api/capta-ingest
 //
-// As duas respostas de botão (situação e detalhe) vão em "respostas", com o mesmo texto das perguntas
-// cadastradas no Capta: é o que dá a pontuação e a temperatura. Órgão/empresa e o relato viram anotação.
+// As duas respostas de botão vão em "respostas", com o texto das duas perguntas cadastradas no Capta
+// ("Qual é a sua situação?" e "Detalhe da situação"): é o que dá a pontuação e a temperatura.
+// No Capta o detalhe é UMA pergunta só, com as opções dos três caminhos: a nota é dividida pelo máximo
+// de todas as perguntas, e três perguntas separadas derrubariam a nota de quem só responde uma.
+// Órgão/empresa e o relato viram anotação.
 // Mudou pergunta ou opção no formulário do site? Mudar aqui e no Capta (capta_perguntas) junto.
 
 const SLUG = process.env.CAPTA_NITARLE_SLUG || 'nitarle-guedes';
 const INGEST_URL = process.env.CAPTA_INGEST_URL || 'https://capta.riseagencia.com/api/capta-ingest';
 
 const P1 = 'Qual é a sua situação?';
+const P2 = 'Detalhe da situação';
 const SITUACAO = {
-  'Servidor(a) público(a)': { pontos: 20, tag: 'servidor-publico', pergunta: 'Qual é a sua carreira?',
+  'Servidor(a) público(a)': { pontos: 20, tag: 'servidor-publico',
     opcoes: { 'Militar': 30, 'Professor(a)': 22, 'Saúde': 22, 'Outra carreira': 10 } },
-  'Consumidor(a)': { pontos: 15, tag: 'consumidor', pergunta: 'Com quem foi o problema?',
+  'Consumidor(a)': { pontos: 15, tag: 'consumidor',
     opcoes: { 'Energia elétrica': 20, 'Água': 20, 'Telefone ou internet': 18, 'Banco ou cartão': 20, 'Nome negativado': 22, 'Outra empresa': 10 } },
-  'Outro assunto': { pontos: 3, tag: 'outro-assunto', pergunta: 'Sobre o que é?',
+  'Outro assunto': { pontos: 3, tag: 'outro-assunto',
     opcoes: { 'Quero tirar uma dúvida': 3, 'Tenho um processo em andamento': 5, 'Outro': 2 } },
 };
 
@@ -87,7 +91,7 @@ module.exports = async function handler(req, res) {
     slug: SLUG, token, nome, contato: fone, origem,
     respostas: [
       { texto: P1, label: tipo, pontos: sit.pontos },
-      { texto: sit.pergunta, label: perfil, pontos: sit.opcoes[perfil] },
+      { texto: P2, label: perfil, pontos: sit.opcoes[perfil] },
     ],
     tags, extra, utm,
     consentimento: { contato: true, canal: 'site', versao: CONSENT_VERSAO, texto: CONSENT_TEXTO, url: txt(body.pagina, 300) },
