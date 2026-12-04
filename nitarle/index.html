@@ -91,7 +91,7 @@ section{position:relative}
 .panel{display:none}.panel.on{display:block;animation:fadeUp .6s both}
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}}
 .card{background:var(--ink);color:var(--paper);border-radius:var(--r);padding:30px;position:relative;overflow:hidden;min-height:290px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 0 var(--line);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
-.card:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 30px 60px -30px rgba(18,32,28,.35)}
+@media (hover:hover){.card:hover,.card.rv.in:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 30px 60px -30px rgba(18,32,28,.35)}}
 .card .ic{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.08);display:grid;place-items:center;color:var(--amber)}
 .card h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:27px;line-height:1.08;margin:26px 0 10px}
 .card p{color:#C9D2CE;font-size:15.5px}
@@ -606,7 +606,7 @@ nextB.onclick=()=>{
 backB.onclick=()=>go(Math.max(1,step-1));
 function send(nome,w){
   const org=document.getElementById('orgao').value.trim(),rel=document.getElementById('relato').value.trim();
-  const txt=`Olá, Dra. Nitarle! Vim pelo site.\n\n*Nome:* ${nome}\n*Situação:* ${D.tipo}\n*Detalhe:* ${D.perfil}${org?`\n*Órgão/empresa:* ${org}`:''}${rel?`\n\n*O que aconteceu:* ${rel}`:''}`;
+  const txt=`Olá, Dra. Nitarle! Vim pelo site e queria conversar sobre o meu caso.\n\n*Nome:* ${nome}\n*Sou:* ${D.tipo}${D.perfil?` · ${D.perfil}`:''}${org?`\n*Órgão/empresa:* ${org}`:''}${rel?`\n*O que aconteceu:* ${rel}`:''}\n\nPosso te mandar os documentos por aqui?`;
   waLink='https://wa.me/'+WHATS+'?text='+encodeURIComponent(txt);
   const p=new URLSearchParams(location.search);
   const g=k=>p.get(k)||'';
