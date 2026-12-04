@@ -578,7 +578,7 @@ body{font-weight:400;letter-spacing:-.005em}
 /* ===== Seções com personalidade própria (dez/2026) ===== */
 :root{--cream:#F6EFE6;--ink:#1D1A17;--ink2:rgba(29,26,23,.64);--peach:#FFD9BF;--burnt:#D1500F}
 /* faixa de serviços vira uma faixa laranja inclinada */
-.band{background:linear-gradient(90deg,#D1500F,#FF7A2E 55%,#FF9A63)!important;border:0!important;rotate:-2deg;margin:30px -40px;padding:22px 0!important;box-shadow:0 30px 60px -30px rgba(209,80,15,.7);z-index:3}
+.band{background:linear-gradient(90deg,#D1500F,#FF7A2E 55%,#FF9A63)!important;border:0!important;rotate:-2deg;margin:30px -40px -34px;padding:22px 0!important;box-shadow:0 30px 60px -30px rgba(209,80,15,.7);z-index:3}
 .band .bitem{color:#fff;font-size:15px;font-weight:700;letter-spacing:.14em}
 .band .bitem::after{background:#fff;opacity:.8;width:6px;height:6px}
 /* PROBLEMA: seção clara, cards que se empilham um na frente do outro */
@@ -652,6 +652,15 @@ body{font-weight:400;letter-spacing:-.005em}
 @media (prefers-reduced-motion:reduce){#problema .pcard{position:relative!important;top:auto}.c-marq{translate:0 -50%}}
 </style>
 
+<style id="sfx3-css">
+.site-overlay{display:none!important}
+.site-card .site-thumb,.site-card .site-thumb iframe{filter:none!important;opacity:1!important}
+.site-info{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center}
+.site-info>*{grid-column:1}
+.site-info .site-go{grid-column:2;grid-row:1 / span 3;align-self:center;display:inline-flex;align-items:center;gap:8px;background:var(--or);color:#fff;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:12px 20px;border-radius:99px;white-space:nowrap;box-shadow:0 10px 30px -10px rgba(232,83,26,.7);transition:transform .25s}
+.site-card:hover .site-go{transform:translateX(3px)}
+@media(max-width:600px){.site-info .site-go{padding:10px 14px;font-size:11px}}
+</style>
 </head>
 <body>
 <canvas id="bg"></canvas>
@@ -1579,5 +1588,6 @@ function mfEnviar(f){
 })();
 </script>
 
+<script id="sfx3-js">document.querySelectorAll('.site-card .site-info').forEach(function(i){if(i.querySelector('.site-go'))return;var b=document.createElement('span');b.className='site-go';b.setAttribute('data-pt','Ver site →');b.setAttribute('data-en','View site →');b.textContent=(document.documentElement.dataset.lang==='en'?'View site →':'Ver site →');i.appendChild(b)});</script>
 </body>
 </html>
