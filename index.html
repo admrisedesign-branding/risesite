@@ -647,7 +647,11 @@ body{font-weight:400;letter-spacing:-.005em}
 #faq .fitem.open .fic{background:var(--ink);border-color:var(--ink);color:#fff}
 #faq .fitem.reveal:not(.in){translate:-40px 0}#faq .fitem.reveal:nth-child(even):not(.in){translate:40px 0}
 /* CONTATO: letreiro gigante que corre com a rolagem */
-#contato{background:radial-gradient(900px 700px at 50% 120%,rgba(209,80,15,.7),transparent 65%),var(--bg)!important}
+#contato{background:radial-gradient(900px 600px at 50% 42%,rgba(209,80,15,.32),transparent 70%),var(--bg)!important;padding-bottom:40px}
+#contato .ctag1,#contato .ctag2{display:none}
+footer{background:var(--bg)!important;border-top:0!important;padding-top:24px!important}
+footer .foot-in{border-top:1px solid rgba(255,255,255,.06);padding-top:32px}
+.c-marq{display:none!important}
 .c-marq{position:absolute;left:0;top:86%;white-space:nowrap;font-size:clamp(120px,22vw,300px);font-weight:800;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px rgba(255,122,46,.2);translate:calc(var(--cm,0)*-1px) -50%;pointer-events:none;z-index:0;line-height:1}
 @media (prefers-reduced-motion:reduce){#problema .pcard{position:relative!important;top:auto}.c-marq{translate:0 -50%}}
 </style>
@@ -1565,7 +1569,7 @@ function mfEnviar(f){
   var pj=document.querySelector('#projeto .proj-card');
   /* contato: letreiro */
   var ct=document.getElementById('contato'), mq=null;
-  if(ct){mq=document.createElement('div');mq.className='c-marq';mq.setAttribute('aria-hidden','true');mq.textContent='vamos conversar · vamos conversar · vamos conversar · ';ct.insertBefore(mq,ct.firstChild)}
+  if(false){mq=document.createElement('div');mq.className='c-marq';mq.setAttribute('aria-hidden','true');mq.textContent='vamos conversar · vamos conversar · vamos conversar · ';ct.insertBefore(mq,ct.firstChild)}
   var ph=[].slice.call(document.querySelectorAll('#sobre .aphoto'));
   function frame(){
     var vh=innerHeight;
