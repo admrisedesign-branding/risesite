@@ -620,7 +620,7 @@ function msgWA(nome,org,rel){
     const m={'Quero tirar uma dúvida':'Queria tirar uma dúvida','Tenho um processo em andamento':'Tenho um processo em andamento'}[p]||'Queria falar sobre um assunto';
     sit=m+(o?' ('+o+')':'')+'.';
   }
-  const r=rel?' '+rel.replace(/\s+/g,' ').trim().replace(/([^.!?])$/,'$1.'):'';
+  let r=rel?rel.replace(/\s+/g,' ').trim().replace(/([^.!?])$/,'$1.'):'';if(r)r=' '+r.charAt(0).toUpperCase()+r.slice(1);
   return `Olá, Dra. Nitarle! Vim pelo site e queria conversar sobre o meu caso. Me chamo ${nome}. ${sit}${r}\n\nVocê conseguiria analisar o meu caso?`;
 }
 function send(nome,w){
