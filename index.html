@@ -70,12 +70,12 @@ nav.sc{background:rgba(7,5,8,.88);backdrop-filter:blur(24px);border-bottom:1px s
 .mob-lang .lang-btn{font-size:13px;padding:8px 20px}
 
 /* HERO */
-#hero{position:relative;min-height:100vh;z-index:1;display:flex;align-items:center;justify-content:center;padding:140px 60px 100px;text-align:center;overflow:hidden}
+#hero{position:relative;min-height:86vh;z-index:1;display:flex;align-items:center;justify-content:center;padding:130px 60px 70px;text-align:center;overflow:hidden}
 .hg1{position:absolute;width:800px;height:800px;border-radius:50%;background:radial-gradient(ellipse,rgba(232,83,26,.18) 0%,transparent 65%);top:50%;left:50%;transform:translate(-50%,-60%);pointer-events:none;animation:float1 8s ease-in-out infinite}
 .hg2{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(ellipse,rgba(100,30,160,.12) 0%,transparent 65%);bottom:-100px;right:-100px;pointer-events:none}
 @keyframes float1{0%,100%{transform:translate(-50%,-60%) scale(1)}50%{transform:translate(-50%,-60%) scale(1.07)}}
 .hero-inner{position:relative;z-index:2;max-width:820px;width:100%}
-/* Botão flutuante: Matrículas 2027 */
+/* Botão flutuante: Quero mais clientes agora (aparece depois do hero) */
 .fab-esc{position:fixed;right:20px;bottom:22px;z-index:150;display:flex;align-items:center;gap:12px;padding:8px 22px 8px 8px;border-radius:100px;background:linear-gradient(135deg,#ee5a1e,#d94814);border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;box-shadow:0 10px 34px rgba(0,0,0,.45),0 0 30px rgba(232,83,26,.55);opacity:0;transform:translateY(16px);animation:fabIn .6s cubic-bezier(.2,.8,.2,1) 1.4s forwards;transition:box-shadow .2s,transform .2s}
 .fab-esc:hover{box-shadow:0 12px 40px rgba(0,0,0,.5),0 0 44px rgba(232,83,26,.75)}
 .fab-ic{position:relative;flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff;animation:fabPulse 2.2s ease-out infinite}
@@ -85,6 +85,10 @@ nav.sc{background:rgba(7,5,8,.88);backdrop-filter:blur(24px);border-bottom:1px s
 .fab-tx small{font-size:12px;color:rgba(255,255,255,.88);font-weight:500}
 .fab-go{display:none;margin-left:auto;font-size:20px;font-weight:700}
 @keyframes fabIn{to{opacity:1;transform:none}}
+.fab-esc{animation:none!important;opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1);padding:8px 24px 8px 8px}
+.fab-esc.on{opacity:1;transform:none;pointer-events:auto}
+.fab-esc .fab-tx b{font-size:15px}
+.fab-esc .fab-ic svg{width:24px;height:24px}
 @keyframes fabPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}70%{box-shadow:0 0 0 14px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
 @keyframes fabBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(-4deg)}}
 @media(max-width:700px){
@@ -92,9 +96,9 @@ nav.sc{background:rgba(7,5,8,.88);backdrop-filter:blur(24px);border-bottom:1px s
 .fab-ic{width:42px;height:42px}
 .fab-tx b{font-size:14px}.fab-tx small{font-size:12px}
 .fab-go{display:block}
-body{padding-bottom:68px}
+.fab-esc{justify-content:flex-start}
 }
-@media(prefers-reduced-motion:reduce){.fab-esc{animation:none;opacity:1;transform:none}.fab-ic,.fab-ic svg{animation:none}}
+@media(prefers-reduced-motion:reduce){.fab-esc{transition:none}.fab-esc.on{opacity:1;transform:none}.fab-ic,.fab-ic svg{animation:none}}
 
 
 .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(232,83,26,.1);border:1px solid rgba(232,83,26,.22);color:#ff7a4a;font-size:12px;font-weight:600;letter-spacing:.4px;padding:6px 16px;border-radius:100px;margin-bottom:32px;backdrop-filter:blur(8px)}
@@ -110,7 +114,7 @@ body{padding-bottom:68px}
 .btn-f:hover{transform:translateY(-2px);box-shadow:0 0 48px rgba(232,83,26,.55),inset 0 1px 0 rgba(255,255,255,.14)}
 .btn-g{color:var(--dm);padding:15px 30px;border:1px solid var(--bd);background:var(--sf)}
 .btn-g:hover{color:var(--tx);border-color:var(--bo);background:var(--os)}
-.hero-cards{display:flex;gap:16px;justify-content:center;margin-top:72px;flex-wrap:wrap}
+.hero-cards{display:flex;gap:16px;justify-content:center;margin-top:52px;flex-wrap:wrap}
 .hcard{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:20px 24px;backdrop-filter:blur(16px);text-align:left;min-width:180px;position:relative;overflow:hidden}
 .hcard::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(232,83,26,.5),transparent)}
 .hc-label{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--or);margin-bottom:8px}
@@ -304,7 +308,7 @@ footer{background:var(--bg2);border-top:1px solid var(--bd);padding:48px 60px;z-
   .nav-right{display:flex;justify-self:end}
   .ham{display:flex}
   .mob-lang{display:none}
-  #hero{padding:110px 24px 80px}
+  #hero{padding:104px 24px 56px;min-height:auto}
   .wrap,.wrap-wide{padding:70px 24px}
   .prob-grid,.mgrid,.fgrid{grid-template-columns:1fr}
   .port-grid{grid-template-columns:1fr}
@@ -708,7 +712,6 @@ footer .foot-in{border-top:1px solid rgba(255,255,255,.06);padding-top:32px}
     <li><a href="#projeto" data-pt="Projeto" data-en="Project">Projeto</a></li>
     <li><a href="#sites-web" data-pt="Sites" data-en="Sites">Sites</a></li>
     <li><a href="#sobre" data-pt="Sobre" data-en="About">Sobre</a></li>
-    <li><a href="/matriculas/" data-pt="Escolas" data-en="Schools">Escolas</a></li>
     <li><a href="/portfolio/" data-pt="Portfólio" data-en="Portfolio">Portfólio</a></li>
     <li><a href="/blog/" data-pt="Blog" data-en="Blog">Blog</a></li>
   </ul>
@@ -728,7 +731,6 @@ footer .foot-in{border-top:1px solid rgba(255,255,255,.06);padding-top:32px}
   <a href="#projeto" onclick="closeMenu()" data-pt="Projeto" data-en="Project">Projeto</a>
   <a href="#sites-web" onclick="closeMenu()" data-pt="Sites" data-en="Sites">Sites</a>
   <a href="#sobre" onclick="closeMenu()" data-pt="Sobre" data-en="About">Sobre</a>
-  <a href="/matriculas/" data-pt="Escolas" data-en="Schools">Escolas</a>
   <a href="/portfolio/" data-pt="Portfólio" data-en="Portfolio">Portfólio</a>
   <a href="/blog/" data-pt="Blog" data-en="Blog">Blog</a>
   <a href="https://wa.me/5592991755756" class="mob-cta" target="_blank" data-pt="Falar com a Rise" data-en="Talk to Rise">Falar com a Rise</a>
@@ -746,7 +748,7 @@ footer .foot-in{border-top:1px solid rgba(255,255,255,.06);padding-top:32px}
     <h1 class="htitle" data-pt="Automação &amp;&nbsp;IA<br><span class='acc'>para vender mais.</span>" data-en="Automation &amp;&nbsp;AI<br><span class='acc'>to sell more.</span>">Automação &amp;&nbsp;IA<br><span class="acc">para vender mais.</span></h1>
     <p class="hsub" data-pt="Implementamos automações e inteligência artificial no funil inteiro da sua empresa — tráfego, site, captação, atendimento e conversão — para nenhum cliente se perder no caminho." data-en="We implement automation and artificial intelligence across your entire funnel — ads, website, lead capture, follow-up and conversion — so no customer gets lost along the way.">Implementamos automações e inteligência artificial no funil inteiro da sua empresa — tráfego, site, captação, atendimento e conversão — para nenhum cliente se perder no caminho.</p>
     <div class="hctas">
-      <a href="https://wa.me/5592991755756" class="btn btn-f" target="_blank" data-pt="Quero mais clientes" data-en="I want more customers">Quero mais clientes</a>
+      <a href="#formulario" class="btn btn-f" data-pt="Quero mais clientes agora" data-en="I want more customers now" onclick="if(window.gtag)gtag('event','cta_click',{origem:'home_hero'})">Quero mais clientes agora</a>
       <a href="#metodo" class="btn btn-g" data-pt="Ver o método →" data-en="See the method →">Ver o método →</a>
     </div>
     <div class="hero-cards">
@@ -758,30 +760,6 @@ footer .foot-in{border-top:1px solid rgba(255,255,255,.06);padding-top:32px}
 </section>
 
 
-<!-- MINI FORM 1 -->
-<div class="mf-wrap reveal">
-  <form class="mf" onsubmit="return mfEnviar(this)">
-    <div class="mf-head"><span class="mf-bolt">⚡</span><span data-pt="Solicite uma proposta" data-en="Request a proposal">Solicite uma proposta</span></div>
-    <div class="mf-row">
-      <input type="text" name="nome" required autocomplete="name" data-pt-ph="Seu nome" data-en-ph="Your name" placeholder="Seu nome">
-      <input type="tel" name="whatsapp" required autocomplete="tel" inputmode="tel" data-pt-ph="(92) 9 9999-9999" data-en-ph="+55 (92) 9 9999-9999" placeholder="(92) 9 9999-9999">
-      <select name="servico" required>
-        <option value="" disabled selected data-pt="Selecione um serviço" data-en="Select a service">Selecione um serviço</option>
-        <option value="Funil completo" data-pt="Funil completo (5 etapas)" data-en="Full funnel (5 stages)">Funil completo (5 etapas)</option>
-        <option value="Tráfego pago" data-pt="Tráfego pago" data-en="Paid ads">Tráfego pago</option>
-        <option value="Site" data-pt="Site ou landing page" data-en="Website or landing page">Site ou landing page</option>
-        <option value="Atendimento" data-pt="Atendimento no WhatsApp" data-en="WhatsApp follow-up">Atendimento no WhatsApp</option>
-        <option value="Identidade visual" data-pt="Identidade visual" data-en="Brand identity">Identidade visual</option>
-        <option value="Outro" data-pt="Outro" data-en="Other">Outro</option>
-      </select>
-      <button type="submit" class="mf-btn"><span data-pt="Quero mais clientes →" data-en="I want more customers →">Quero mais clientes →</span></button>
-    </div>
-    <div class="mf-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z"/></svg><span data-pt="Respondemos no mesmo dia útil, pelo WhatsApp. Sem compromisso." data-en="We reply the same business day, on WhatsApp. No commitment.">Respondemos no mesmo dia útil, pelo WhatsApp. Sem compromisso.</span></div>
-    <div class="mf-note" style="margin-top:8px;font-size:12px"><span data-pt="Ao enviar, você autoriza a RISE a entrar em contato por WhatsApp ou telefone sobre a sua solicitação. Veja a <a href='/privacidade/' style='color:inherit;text-decoration:underline'>Política de Privacidade</a>." data-en="By submitting, you allow RISE to contact you by WhatsApp or phone about your request. See the <a href='/privacidade/' style='color:inherit;text-decoration:underline'>Privacy Policy</a>.">Ao enviar, você autoriza a RISE a entrar em contato por WhatsApp ou telefone sobre a sua solicitação. Veja a <a href="/privacidade/" style="color:inherit;text-decoration:underline">Política de Privacidade</a>.</span></div>
-    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-    <div class="mf-ok" data-pt="Recebido! Abrindo o WhatsApp para continuarmos por lá…" data-en="Got it! Opening WhatsApp so we can continue there…">Recebido! Abrindo o WhatsApp para continuarmos por lá…</div>
-  </form>
-</div>
 <!-- BAND -->
 <div class="band"><div class="band-track">
   <div class="bitem" data-pt="Automação &amp; IA" data-en="Automation &amp; AI">Automação &amp; IA</div>
@@ -1007,7 +985,7 @@ footer .foot-in{border-top:1px solid rgba(255,255,255,.06);padding-top:32px}
 
 
 <!-- MINI FORM 2 -->
-<div class="mf-wrap reveal">
+<div class="mf-wrap reveal" id="formulario">
   <form class="mf" onsubmit="return mfEnviar(this)">
     <div class="mf-head"><span class="mf-bolt">⚡</span><span data-pt="Solicite uma proposta" data-en="Request a proposal">Solicite uma proposta</span></div>
     <div class="mf-row">
@@ -1454,7 +1432,8 @@ function mfEnviar(f){
   });
 })();
 </script>
-<a class="fab-esc" href="/matriculas/" aria-label="Sua escola ou curso quer mais matrículas? Diagnóstico gratuito para 2027" onclick="if(window.gtag)gtag('event','cta_click',{origem:'home_fab_matriculas'})"><span class="fab-ic"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 4v4" stroke="#E8531A" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="3.6" r="1.8" fill="#E8531A"/><rect x="6" y="9" width="20" height="15" rx="5" fill="#E8531A"/><rect x="2.5" y="14" width="2.6" height="5" rx="1.3" fill="#E8531A"/><rect x="26.9" y="14" width="2.6" height="5" rx="1.3" fill="#E8531A"/><circle cx="12" cy="16" r="2.2" fill="#fff"/><circle cx="20" cy="16" r="2.2" fill="#fff"/><path d="M12.5 20.6c1.9 1.3 4.9 1.3 6.9 0" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="fab-tx"><b data-pt="Sua escola quer mais matrículas?" data-en="Want more enrollments?">Sua escola quer mais matrículas?</b><small data-pt="Diagnóstico gratuito para 2027" data-en="Free diagnosis for 2027">Diagnóstico gratuito para 2027</small></span><span class="fab-go" aria-hidden="true">→</span></a>
+<a class="fab-esc" id="fabCta" href="#formulario" aria-label="Quero mais clientes agora" onclick="if(window.gtag)gtag('event','cta_click',{origem:'home_fab'})"><span class="fab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#E8531A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span class="fab-tx"><b data-pt="Quero mais clientes agora" data-en="I want more customers now">Quero mais clientes agora</b></span><span class="fab-go" aria-hidden="true">→</span></a>
+<script>(function(){var f=document.getElementById("fabCta"),h=document.getElementById("hero");if(!f||!h)return;if(!("IntersectionObserver" in window)){f.classList.add("on");return}var fm=document.getElementById("formulario"),vh=true,vf=false,up=function(){f.classList.toggle("on",!vh&&!vf)};new IntersectionObserver(function(e){vh=e[0].isIntersecting;up()},{threshold:0}).observe(h);if(fm)new IntersectionObserver(function(e){vf=e[0].isIntersecting;up()},{threshold:0}).observe(fm);document.querySelectorAll('a[href="#formulario"]').forEach(function(a){a.addEventListener("click",function(){setTimeout(function(){var i=fm&&fm.querySelector("input[name=nome]");if(i)i.focus({preventScroll:true})},700)})})})();</script>
 <script id="touch-drag-js">
 // arrastar com o dedo nos carrosséis (iPhone): garante o gesto horizontal sem depender da rolagem nativa
 (function(){
