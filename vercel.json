@@ -19,14 +19,23 @@
     {
       "source": "/katiamargaridaorganizer/",
       "destination": "/katia/index.html"
-    },
+    }
+  ],
+  "redirects": [
     {
       "source": "/nitarleguedes",
-      "destination": "/nitarle/index.html"
+      "destination": "https://www.nitarleguedesadv.com.br/",
+      "permanent": true
     },
     {
       "source": "/nitarleguedes/",
-      "destination": "/nitarle/index.html"
+      "destination": "https://www.nitarleguedesadv.com.br/",
+      "permanent": true
+    },
+    {
+      "source": "/nitarle/:path*",
+      "destination": "https://www.nitarleguedesadv.com.br/",
+      "permanent": true
     }
   ]
 }
