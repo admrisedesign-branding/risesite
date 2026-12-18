@@ -612,14 +612,6 @@ body{font-weight:400;letter-spacing:-.005em}
 #metodo .mcard.m-on .mdesc{color:rgba(255,255,255,.88)!important}
 #metodo .mcard.m-on .mtag{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:#fff}
 #metodo .mcard .mcard-line{display:none}
-/* desktop: cards do Método na mesma proporção dos cards de "O problema" (paisagem, ~2,14:1) */
-@media(min-width:900px){
-#metodo .mgrid>.mcard{flex:0 0 640px!important;width:640px;min-height:0!important;height:299px;padding:30px 36px!important}
-#metodo .mcard .mnum{font-size:72px!important;line-height:1;padding-bottom:0;margin:0 0 14px!important;-webkit-text-stroke:1.5px #FF7A2E}
-#metodo .mcard .mtit{font-size:32px!important;line-height:1.08;margin:0}
-#metodo .mcard .mdesc{font-size:16px!important;line-height:1.5;margin:6px 0 0}
-#metodo .mcard .mtags{margin-top:12px}
-}
 .m-prog{display:flex;justify-content:center;gap:10px;padding:0 24px}
 .m-prog span{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--dr);padding:8px 14px;border-radius:99px;border:1px solid var(--bd);transition:all .4s}
 .m-prog span.on{background:var(--or);color:#fff;border-color:var(--or)}
@@ -1580,7 +1572,7 @@ function mfEnviar(f){
     prog.innerHTML=mc.map(function(c){var t=c.querySelector('.mtit');return '<span>'+(t?t.textContent:'')+'</span>'}).join('');
     stick.appendChild(prog);
   }
-  var lastW=0;function sizeM(force){ if(!stick)return; if(!force&&innerWidth===lastW)return; lastW=innerWidth; mg.style.transform='none'; var last=mc[mc.length-1],first=mc[0]; var dist=Math.max(0,(last.offsetLeft+last.offsetWidth/2)-(first.offsetLeft+first.offsetWidth/2)); var vh=document.documentElement.clientHeight; host.style.height=(vh+dist)+'px'; host.dataset.dist=dist; host.dataset.vh=vh }
+  var lastW=0;function sizeM(force){ if(!stick)return; if(!force&&innerWidth===lastW)return; lastW=innerWidth; mg.style.transform='none'; var last=mc[mc.length-1],first=mc[0]; var dist=Math.max(0,(last.offsetLeft+last.offsetWidth/2)-(first.offsetLeft+first.offsetWidth/2)); var vh=document.documentElement.clientHeight; host.style.height=(vh+dist)+'px'; host.dataset.dist=dist; host.dataset.vh=vh; host.style.marginTop=host.style.marginBottom='0px'; var ch=mg.offsetHeight+(prog?prog.offsetHeight:0)+34, ex=Math.max(0,Math.round((vh-ch)/2)-24); host.style.marginTop=host.style.marginBottom=(-ex)+'px' }
   sizeM(true);
   /* projeto: itens entram quando o card aparece */
   var pj=document.querySelector('#projeto .proj-card');
