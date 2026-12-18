@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="facebook-domain-verification" content="9j4c9qaee870ffhdzek1lbyntxk23j" />
-<title>RISE | Automação &amp; IA para vender mais</title>
-<meta name="description" content="Implementamos automações e inteligência artificial em todo o funil do seu negócio — tráfego, site, captação, atendimento e conversão — para sua empresa vender mais. Referência no Norte, em Manaus.">
+<title>Automação e IA em Manaus para vender mais | RISE</title>
+<meta name="description" content="Automação e IA no funil da sua empresa em Manaus: tráfego, site, captação, atendimento e conversão. Prepare-se para vender mais em 2027.">
 <link rel="canonical" href="https://riseagencia.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RISE">
@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://riseagencia.com/og.png?v=2">
 <meta name="theme-color" content="#0a0607">
 <link rel="icon" type="image/png" href="https://riseagencia.com/favicon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"RISE","slogan":"Automação & IA para vender mais","url":"https://riseagencia.com/","logo":"https://riseagencia.com/favicon.png","image":"https://riseagencia.com/og.png?v=2","description":"Implementamos automações e inteligência artificial em todo o funil do seu negócio — tráfego, site, captação, atendimento e conversão — para sua empresa vender mais. Referência no Norte, em Manaus.","telephone":"+5592991755756","address":{"@type":"PostalAddress","addressLocality":"Manaus","addressRegion":"AM","addressCountry":"BR"},"sameAs":["https://www.instagram.com/by.rise.company/","https://www.linkedin.com/in/joice-molinari-0690a583"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "RISE", "slogan": "Automação & IA para vender mais", "url": "https://riseagencia.com/", "logo": "https://riseagencia.com/favicon.png", "image": "https://riseagencia.com/og.png?v=2", "description": "Implementamos automações e inteligência artificial em todo o funil do seu negócio — tráfego, site, captação, atendimento e conversão — para sua empresa vender mais. Referência no Norte, em Manaus.", "telephone": "+5592991755756", "address": {"@type": "PostalAddress", "addressLocality": "Manaus", "addressRegion": "AM", "addressCountry": "BR"}, "sameAs": ["https://www.instagram.com/by.rise.company/", "https://www.linkedin.com/in/joice-molinari-0690a583"], "@id": "https://riseagencia.com/#organizacao", "areaServed": [{"@type": "City", "name": "Manaus"}, {"@type": "AdministrativeArea", "name": "Amazonas"}], "serviceType": ["Automação de processos com inteligência artificial", "Automação de atendimento no WhatsApp", "Gestão de tráfego pago", "Criação de sites que convertem", "Captação e qualificação de leads", "Sistema de captação com IA (Capta)"], "knowsAbout": ["Automação com IA", "Funil de vendas", "Tráfego pago", "Site de conversão", "Atendimento automatizado", "Captação de leads"], "inLanguage": "pt-BR"}</script>
 <link rel="preload" href="/fonts/funnel-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 :root{
@@ -512,7 +512,7 @@ html,body{overflow-x:hidden;overflow-x:clip}.band{overflow:hidden}#hero{overflow
 @media(min-width:861px){.grid-nav{display:none}}
 </style>
 <script>
-/* Pixel da RISE (Rise Pixel): só visita. O evento Lead fica na landing /matriculas/. */
+/* Pixel da RISE (Rise Pixel): visita + Lead do formulário + Contact (clique no WhatsApp, via /rise-track.js). */
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','830244490126610');fbq('track','PageView');
 </script>
@@ -676,6 +676,7 @@ footer .foot-in{border-top:1px solid rgba(255,255,255,.06);padding-top:32px}
 .site-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(600px 300px at 50% 0%,rgba(232,83,26,.35),transparent 70%),linear-gradient(150deg,#2a1a12,#120c09);z-index:0}
 .site-ph span{font-size:clamp(22px,3vw,34px);font-weight:700;letter-spacing:-.03em;color:rgba(255,231,212,.85)}
 </style>
+<script defer src="/rise-track.js"></script>
 </head>
 <body>
 <canvas id="bg"></canvas>
@@ -1404,7 +1405,7 @@ function mfEnviar(f){
   var btn=f.querySelector('.mf-btn');btn.disabled=true;
   var origem=(location.pathname.indexOf('/portfolio')===0?'site-portfolio':'site-home');
   var payload={nome:nome,whatsapp:tel,servico:serv,origem:origem,pagina:location.href,utm:mfUtm(),website:f.website?f.website.value:'',t:Date.now()-MF_T0};
-  var done=function(){f.classList.add('sent');if(window.gtag)gtag('event','generate_lead',{servico:serv,origem:origem});
+  var done=function(){f.classList.add('sent');if(window.gtag)gtag('event','generate_lead',{servico:serv,origem:origem});if(window.fbq)fbq('track','Lead',{content_name:origem,content_category:serv});
     var pn=nome.split(' ')[0],SV={'Funil completo':'o funil completo','Tráfego pago':'tráfego pago','Site':'um site novo','Atendimento':'organizar o atendimento','Identidade visual':'identidade visual'},sv=SV[serv]||serv.toLowerCase();
     var msg=en?('Hi André! This is '+pn+'. I found RISE through the website and I\'m interested in '+serv+'. Can we talk?')
       :(serv==='Outro'?'Oi, André! Tudo bem? Aqui é '+pn+'. Vim pelo site da RISE e queria conversar sobre o meu negócio. Podemos falar?'
