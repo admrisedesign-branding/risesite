@@ -659,6 +659,13 @@ footer .foot-in{border-top:1px solid rgba(255,255,255,.06);padding-top:32px}
 .c-marq{display:none!important}
 .c-marq{position:absolute;left:0;top:86%;white-space:nowrap;font-size:clamp(120px,22vw,300px);font-weight:800;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px rgba(255,122,46,.2);translate:calc(var(--cm,0)*-1px) -50%;pointer-events:none;z-index:0;line-height:1}
 @media (prefers-reduced-motion:reduce){#problema .pcard{position:relative!important;top:auto}.c-marq{translate:0 -50%}}
+
+/* Seção "O Problema": a mesma promessa dita por várias dores. As frases ficam empilhadas na mesma célula, então a altura é a da maior e a página não sobe e desce. */
+#problema .prob-rot,#problema .prob-rot-sub{display:grid}
+#problema .pr-frase{grid-area:1/1;transition:opacity .45s ease,transform .45s ease}
+#problema .pr-frase.pr-medida{visibility:hidden;opacity:0;pointer-events:none}
+#problema .pr-frase.sai{opacity:0;transform:translateY(10px)}
+@media (prefers-reduced-motion:reduce){#problema .pr-frase{transition:none}}
 </style>
 
 <style id="sfx3-css">
@@ -783,8 +790,8 @@ footer .foot-in{border-top:1px solid rgba(255,255,255,.06);padding-top:32px}
 <section id="problema">
   <div class="wrap">
     <div class="eye reveal" data-pt="O Problema" data-en="The Problem">O Problema</div>
-    <h2 class="stitle reveal" data-pt="Sua empresa está ficando<br>para trás.<br><span class='acc'>E você nem percebe.</span>" data-en="Your company is falling<br>behind.<br><span class='acc'>And you don’t even notice.</span>">Sua empresa está ficando<br>para trás.<br><span class="acc">E você nem percebe.</span></h2>
-    <p class="sdesc reveal d2" data-pt="Os gaps mais óbvios são os mais difíceis de ver. E quem os ignora paga o preço." data-en="The most obvious gaps are the hardest to see. And those who ignore them pay the price.">Os gaps mais óbvios são os mais difíceis de ver. E quem os ignora paga o preço.</p>
+    <h2 class="stitle prob-rot reveal" id="prob-title"><span class="pr-frase pr-vis" data-pt="O WhatsApp não para de tocar.<br><span class='acc'>E o cliente que ia comprar já foi embora.</span>" data-en="WhatsApp never stops ringing.<br><span class='acc'>And the customer who was going to buy already left.</span>">O WhatsApp não para de tocar.<br><span class='acc'>E o cliente que ia comprar já foi embora.</span></span></h2>
+    <p class="sdesc prob-rot-sub reveal d2" id="prob-sub"><span class="pr-frase pr-vis" data-pt="Quem demora a responder perde a venda para quem responde na hora. E a maioria só descobre isso depois." data-en="Whoever replies late loses the sale to whoever replies right away. And most only find out afterwards.">Quem demora a responder perde a venda para quem responde na hora. E a maioria só descobre isso depois.</span></p>
   </div>
   <div style="max-width:960px;margin:0 auto;padding:0 60px 100px">
     <div class="prob-grid">
@@ -1513,7 +1520,7 @@ function mfEnviar(f){
       else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})})(el);
     el.classList.add('sfx-split');
   }
-  function splitAll(){document.querySelectorAll('.stitle,.htitle').forEach(split)}
+  function splitAll(){document.querySelectorAll('.stitle:not(.prob-rot),.htitle').forEach(split)}
   if(!rm){splitAll();var ht=document.querySelector('.htitle');if(ht)setTimeout(function(){ht.classList.add('sfx-go')},120);
     /* a troca de idioma reescreve os títulos: divide de novo e mostra sem esperar */
     if(typeof window.setLang==='function'){var sl=window.setLang;window.setLang=function(l){sl(l);splitAll();document.querySelectorAll('.sfx-split').forEach(function(e){e.classList.add('sfx-go')})}}
@@ -1633,6 +1640,36 @@ function mfEnviar(f){
   var t=null;g.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(upd,250)},{passive:true});
   new MutationObserver(function(){clearTimeout(t);t=setTimeout(upd,250)}).observe(g,{subtree:true,attributes:true,attributeFilter:['class']});
   setTimeout(upd,600);
+})();
+</script>
+<script id="prob-rot-js">
+/* Título da seção "O Problema": 4 dores, uma promessa. A primeira vem no HTML (é a que o Google lê); as outras entram depois. */
+(function(){
+  var T=document.getElementById('prob-title'),S=document.getElementById('prob-sub');
+  if(!T||!S)return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var F=[["O WhatsApp não para de tocar.<br><span class='acc'>E o cliente que ia comprar já foi embora.</span>", "WhatsApp never stops ringing.<br><span class='acc'>And the customer who was going to buy already left.</span>", "Quem demora a responder perde a venda para quem responde na hora. E a maioria só descobre isso depois.", "Whoever replies late loses the sale to whoever replies right away. And most only find out afterwards."], ["Sua equipe responde a mesma pergunta dez vezes por dia.<br><span class='acc'>E o cliente que ia comprar espera.</span>", "Your team answers the same question ten times a day.<br><span class='acc'>And the customer who was going to buy waits.</span>", "Enquanto o repetitivo toma o tempo, a venda de verdade fica sem resposta.", "While repetitive tasks eat the time, the real sale goes unanswered."], ["Você paga o anúncio, o cliente chama.<br><span class='acc'>E ninguém responde a tempo.</span>", "You pay for the ad, the customer calls.<br><span class='acc'>And nobody replies in time.</span>", "O dinheiro já foi gasto. A venda ainda dá para salvar.", "The money is already spent. The sale can still be saved."], ["Sua empresa ainda faz tudo na mão.<br><span class='acc'>E a venda sai pela porta sem você ver.</span>", "Your business still does everything by hand.<br><span class='acc'>And the sale walks out the door without you seeing it.</span>", "Planilha, caderno e WhatsApp misturados escondem quem você está perdendo.", "Spreadsheets, notebooks and WhatsApp mixed together hide who you are losing."]];
+  var tv=T.querySelector('.pr-vis'),sv=S.querySelector('.pr-vis');
+  function lang(){return document.documentElement.dataset.lang==='en'?1:0}
+  /* cópias invisíveis só reservam a altura da maior frase, nos dois idiomas */
+  function reserva(box,vis,k){F.forEach(function(f){[0,1].forEach(function(l){var m=document.createElement('span');m.className='pr-frase pr-medida';m.setAttribute('aria-hidden','true');m.innerHTML=f[k+l];box.insertBefore(m,vis)})})}
+  reserva(T,tv,0);reserva(S,sv,2);
+  var i=0,timer=null,visivel=false;
+  function troca(){
+    tv.classList.add('sai');sv.classList.add('sai');
+    setTimeout(function(){
+      i=(i+1)%F.length;var f=F[i];
+      tv.setAttribute('data-pt',f[0]);tv.setAttribute('data-en',f[1]);sv.setAttribute('data-pt',f[2]);sv.setAttribute('data-en',f[3]);
+      tv.innerHTML=f[lang()];sv.innerHTML=f[2+lang()];
+      tv.classList.remove('sai');sv.classList.remove('sai');
+    },450);
+  }
+  function liga(){if(!timer&&visivel&&!document.hidden)timer=setInterval(troca,6500)}
+  function desliga(){clearInterval(timer);timer=null}
+  var wrap=T.parentNode;
+  wrap.addEventListener('mouseenter',desliga);wrap.addEventListener('mouseleave',liga);wrap.addEventListener('focusin',desliga);
+  document.addEventListener('visibilitychange',function(){document.hidden?desliga():liga()});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){visivel=e[0].isIntersecting;visivel?liga():desliga()},{threshold:.3}).observe(wrap)}
 })();
 </script>
 </body>
