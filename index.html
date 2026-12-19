@@ -1664,7 +1664,7 @@ function mfEnviar(f){
       tv.classList.remove('sai');sv.classList.remove('sai');
     },450);
   }
-  function liga(){if(!timer&&visivel&&!document.hidden)timer=setInterval(troca,6500)}
+  function liga(){if(!timer&&visivel&&!document.hidden)timer=setInterval(troca,4000)}
   function desliga(){clearInterval(timer);timer=null}
   var wrap=T.parentNode;
   wrap.addEventListener('mouseenter',desliga);wrap.addEventListener('mouseleave',liga);wrap.addEventListener('focusin',desliga);
