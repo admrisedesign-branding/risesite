@@ -807,6 +807,53 @@ footer .foot-in{border-top:1px solid rgba(255,255,255,.06);padding-top:32px}
   </div>
 </section>
 
+<!-- VEJA FUNCIONANDO -->
+<style>
+#veja .vgrid{max-width:1040px;margin:0 auto;padding:0 60px 100px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+#veja .vphone{background:var(--sf);border:1px solid var(--bd);border-radius:28px;padding:18px 16px 16px;box-shadow:0 0 60px var(--os)}
+#veja .vhead{display:flex;align-items:center;gap:10px;padding:2px 4px 14px;border-bottom:1px solid var(--bd);margin-bottom:14px}
+#veja .vav{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--or),#ff9966);display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff}
+#veja .vnm{font-size:14px;font-weight:700;text-align:left}
+#veja .vst{font-size:11px;color:var(--dm);text-align:left}
+#veja .vbody{display:flex;flex-direction:column;gap:9px;min-height:330px}
+#veja .vb{max-width:82%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.45;text-align:left;opacity:0;transform:translateY(8px)}
+#veja .vb.in{align-self:flex-start;background:rgba(255,255,255,.07);border-bottom-left-radius:5px}
+#veja .vb.out{align-self:flex-end;background:linear-gradient(135deg,var(--or),#d94814);color:#fff;border-bottom-right-radius:5px}
+#veja .vphone.in .vb{animation:vbIn .5s ease forwards;animation-delay:var(--d)}
+@keyframes vbIn{to{opacity:1;transform:none}}
+#veja .vtag{margin-top:12px;font-size:11px;color:var(--dr);text-align:center}
+#veja .vside{text-align:left}
+#veja .vstat{display:flex;align-items:baseline;gap:14px;padding:18px 0;border-bottom:1px solid var(--bd)}
+#veja .vstat:first-child{padding-top:0}
+#veja .vnum{font-size:clamp(34px,4vw,48px);font-weight:800;letter-spacing:-1.5px;line-height:1;min-width:150px;background:linear-gradient(100deg,var(--or),#ff9966);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+#veja .vlab{font-size:15px;color:var(--dm);line-height:1.5}
+#veja .vlab b{color:var(--tx);font-weight:600}
+#veja .vsrc{font-size:12px;color:var(--dr);margin:14px 0 26px}
+@media(max-width:860px){#veja .vgrid{grid-template-columns:1fr;padding:0 24px 70px;gap:28px}#veja .vnum{min-width:120px}}
+@media(prefers-reduced-motion:reduce){#veja .vb{opacity:1;transform:none;animation:none!important}}
+</style>
+<section id="veja">
+  <div class="wrap" style="padding-bottom:50px">
+    <div class="eye reveal" data-pt="Veja funcionando" data-en="See it working">Veja funcionando</div>
+    <h2 class="stitle reveal" data-pt="23h12. O cliente chamou.<br><span class='acc'>Quem respondeu?</span>" data-en="11:12pm. A customer messaged.<br><span class='acc'>Who answered?</span>">23h12. O cliente chamou.<br><span class="acc">Quem respondeu?</span></h2>
+    <p class="sdesc reveal d2" data-pt="O agente de IA atende na hora, entende o que a pessoa quer e já agenda a visita. Sua equipe só entra quando o cliente está pronto." data-en="The AI agent replies instantly, understands what the person wants and books the visit. Your team steps in only when the customer is ready.">O agente de IA atende na hora, entende o que a pessoa quer e já agenda a visita. Sua equipe só entra quando o cliente está pronto.</p>
+  </div>
+  <div class="vgrid">
+    <div class="vphone reveal">
+      <div class="vhead"><div class="vav">E</div><div><div class="vnm" data-pt="Escola · Manaus" data-en="School · Manaus">Escola · Manaus</div><div class="vst" data-pt="online agora" data-en="online now">online agora</div></div></div>
+      <div class="vbody"><div class="vb in" style="--d:0.0s"><span data-pt="Oi, vi o anúncio. Quanto é a mensalidade do 6º ano?" data-en="Hi, I saw the ad. How much is the 6th grade tuition?">Oi, vi o anúncio. Quanto é a mensalidade do 6º ano?</span></div><div class="vb out" style="--d:0.7s"><span data-pt="Oi! Sou a consultora da escola. Posso te ajudar com isso. Qual o nome do aluno?" data-en="Hi! I'm the school's consultant. Happy to help. What is the student's name?">Oi! Sou a consultora da escola. Posso te ajudar com isso. Qual o nome do aluno?</span></div><div class="vb in" style="--d:1.4s"><span data-pt="Pedro. Tem vaga de manhã?" data-en="Pedro. Any spots in the morning?">Pedro. Tem vaga de manhã?</span></div><div class="vb out" style="--d:2.1s"><span data-pt="Tem sim, no turno da manhã. Quer conhecer a escola esta semana? Tenho quinta às 9h ou sexta às 15h." data-en="Yes, in the morning shift. Want to visit the school this week? I have Thursday at 9am or Friday at 3pm.">Tem sim, no turno da manhã. Quer conhecer a escola esta semana? Tenho quinta às 9h ou sexta às 15h.</span></div><div class="vb in" style="--d:2.8s"><span data-pt="Quinta às 9h." data-en="Thursday at 9am.">Quinta às 9h.</span></div><div class="vb out" style="--d:3.5s"><span data-pt="Reservado! A coordenação já foi avisada e você recebe um lembrete na quarta." data-en="Booked! The coordination team was notified and you'll get a reminder on Wednesday.">Reservado! A coordenação já foi avisada e você recebe um lembrete na quarta.</span></div></div>
+      <div class="vtag" data-pt="Exemplo ilustrativo, sem dados reais." data-en="Illustrative example, no real data.">Exemplo ilustrativo, sem dados reais.</div>
+    </div>
+    <div class="vside reveal d2">
+      <div class="vstat"><div class="vnum">R$ 26</div><div class="vlab"><b data-pt="Custo médio por lead" data-en="Average cost per lead">Custo médio por lead</b><br><span data-pt="em nov e dez/2026. Em jun/2026 era R$ 155." data-en="in Nov and Dec 2026. In Jun 2026 it was R$ 155.">em nov e dez/2026. Em jun/2026 era R$ 155.</span></div></div>
+      <div class="vstat"><div class="vnum">24h</div><div class="vlab"><b data-pt="Atendimento todos os dias" data-en="Service every day">Atendimento todos os dias</b><br><span data-pt="inclusive à noite, fim de semana e feriado." data-en="including nights, weekends and holidays.">inclusive à noite, fim de semana e feriado.</span></div></div>
+      <div class="vstat"><div class="vnum">7 dias</div><div class="vlab"><b data-pt="Para o agente ficar pronto" data-en="For the agent to be ready">Para o agente ficar pronto</b><br><span data-pt="úteis, depois de recebermos as informações do seu negócio." data-en="business days, after we receive your business information.">úteis, depois de recebermos as informações do seu negócio.</span></div></div>
+      <div class="vsrc" data-pt="Dados da My Robot Manaus, leads dos anúncios de captação (Meta Ads), com autorização do cliente." data-en="Data from My Robot Manaus, leads from lead-generation ads (Meta Ads), shared with the client's permission.">Dados da My Robot Manaus, leads dos anúncios de captação (Meta Ads), com autorização do cliente.</div>
+      <a href="https://wa.me/5592991755756?text=Ol%C3%A1!%20Quero%20um%20diagn%C3%B3stico%20gratuito%20do%20meu%20atendimento." target="_blank" class="btn btn-f" data-pt="Quero meu diagnóstico gratuito →" data-en="Get my free diagnosis →">Quero meu diagnóstico gratuito →</a>
+    </div>
+  </div>
+</section>
+
 <!-- MÉTODO -->
 <section id="metodo">
   <div class="wrap">
