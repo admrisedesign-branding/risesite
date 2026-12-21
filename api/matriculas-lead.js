@@ -45,8 +45,8 @@ function raioX(b) {
   };
 }
 
-const CONSENT_VERSAO = 'rise-matriculas-v1';
-const CONSENT_TEXTO = 'Autorizo a RISE Design & Branding a entrar em contato comigo por WhatsApp ou telefone sobre o diagnóstico gratuito do funil da minha escola e a usar os dados que informei só para essa finalidade, conforme a Política de Privacidade.';
+const CONSENT_VERSAO = 'rise-matriculas-v2';
+const CONSENT_TEXTO = 'Autorizo a RISE | Automação & IA a entrar em contato comigo por WhatsApp ou telefone sobre o diagnóstico gratuito do funil da minha escola e a usar os dados que informei só para essa finalidade, conforme a Política de Privacidade.';
 
 const txt = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 
