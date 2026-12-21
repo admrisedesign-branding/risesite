@@ -31,8 +31,8 @@ const MODELO_TAG = { 'Valor fixo (pacote)': 'modelo-fixo', 'Sem custo inicial, c
 const SERVICOS = ['Captação de vídeo', 'Gestão de tráfego pago', 'Artes e identidade visual', 'Site ou página completa', 'Nenhum por enquanto'];
 
 // Texto mostrado ao lado do aceite. O servidor registra SEMPRE este texto (não o que vier do navegador).
-const CONSENT_VERSAO = 'rise-vitrine-v1';
-const CONSENT_TEXTO = 'Autorizo a RISE Design & Branding a entrar em contato comigo por WhatsApp sobre a minha vitrine de Black Friday e o diagnóstico gratuito, e a usar os dados que informei só para essa finalidade, conforme a Política de Privacidade.';
+const CONSENT_VERSAO = 'rise-vitrine-v2';
+const CONSENT_TEXTO = 'Autorizo a RISE | Automação & IA a entrar em contato comigo por WhatsApp sobre a minha vitrine de Black Friday e o diagnóstico gratuito, e a usar os dados que informei só para essa finalidade, conforme a Política de Privacidade.';
 
 const txt = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 

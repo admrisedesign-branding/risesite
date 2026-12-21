@@ -12,8 +12,8 @@ const SERVICOS = ['Funil completo', 'Tráfego pago', 'Site', 'Atendimento', 'Ide
 const ORIGENS = ['site-home', 'site-portfolio'];
 
 // Aviso mostrado junto ao botão. O servidor registra SEMPRE este texto (não o que vier do navegador).
-const CONSENT_VERSAO = 'rise-home-v1';
-const CONSENT_TEXTO = 'Ao enviar, autorizo a RISE Design & Branding a entrar em contato comigo por WhatsApp ou telefone sobre a minha solicitação e a usar os dados que informei só para essa finalidade, conforme a Política de Privacidade.';
+const CONSENT_VERSAO = 'rise-home-v2';
+const CONSENT_TEXTO = 'Ao enviar, autorizo a RISE | Automação & IA a entrar em contato comigo por WhatsApp ou telefone sobre a minha solicitação e a usar os dados que informei só para essa finalidade, conforme a Política de Privacidade.';
 
 const txt = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 
