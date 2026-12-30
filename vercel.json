@@ -11,6 +11,72 @@
   ],
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.riseagencia.com"
+        }
+      ],
+      "destination": "https://riseagencia.com/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.riseagencia.com"
+        }
+      ],
+      "destination": "https://riseagencia.com/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.riseagencia.com"
+        }
+      ],
+      "destination": "https://riseagencia.com/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.riseagencia.com"
+        }
+      ],
+      "destination": "https://riseagencia.com/blog/:path+",
+      "permanent": true
+    },
+    {
+      "source": "/og/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.riseagencia.com"
+        }
+      ],
+      "destination": "https://riseagencia.com/og/:path+",
+      "permanent": true
+    },
+    {
+      "source": "/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "blog.riseagencia.com"
+        }
+      ],
+      "destination": "https://riseagencia.com/blog/:path+",
+      "permanent": true
+    },
+    {
       "source": "/blog-patch",
       "destination": "/blog/",
       "permanent": true
