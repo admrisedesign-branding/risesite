@@ -11,6 +11,21 @@
   ],
   "redirects": [
     {
+      "source": "/blog-patch",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/blog-patch/blog/:path*",
+      "destination": "/blog/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/blog-patch/:path*",
+      "destination": "/blog/:path*",
+      "permanent": true
+    },
+    {
       "source": "/nitarleguedes",
       "destination": "https://www.nitarleguedesadv.com.br/",
       "permanent": true
