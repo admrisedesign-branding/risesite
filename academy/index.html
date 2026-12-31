@@ -837,7 +837,7 @@ html,body{overflow-x:clip}
       <details><summary>Como são as aulas?</summary><p>Aulas curtas com uma entrega no final e encontros ao vivo às terças, às 19h no horário de Manaus, para tirar dúvidas e revisar os projetos.</p></details>
       <details><summary>Como funciona o apoio?</summary><p>Além dos encontros ao vivo, a turma é dividida em grupos pequenos, acompanhados pela Joice e pelo André, para tirar dúvidas e revisar o seu projeto.</p></details>
       <details><summary>Quando começa?</summary><p>A primeira turma começa em 02 de fevereiro de 2027.</p></details>
-      <details><summary>Quanto custa?</summary><p>O valor é divulgado na abertura da pré-venda, em 16 de janeiro. Quem está na lista de espera compra primeiro e paga menos. São 20 vagas no total.</p></details>
+      <details><summary>Quanto custa?</summary><p id="faqprice">O valor é divulgado na abertura da pré-venda, em 16 de janeiro. Quem está na lista de espera compra primeiro e paga menos. São 20 vagas no total.</p></details>
       <details><summary>Para quem é o curso de sites?</summary><p>Para designers e freelancers que querem vender sites melhores, e para quem tem um negócio e quer um site que traga clientes.</p></details>
     </div>
   </div>
@@ -897,6 +897,20 @@ if (hero && !RM) hero.addEventListener('pointermove', e => {
 });
 
 /* contagem regressiva (horário de Manaus, UTC-4) */
+
+/* preço por fase (Manaus, UTC-4): antes de 16/01 não divulga; 16-17/01 pré-venda; 18-30/01 venda */
+function priceText(now){
+  const t = s => new Date(s).getTime();
+  const pag = 'Pagamento por Pix ou em até 6x no cartão.';
+  if (now >= t('2027-01-18T00:00:00-04:00'))
+    return `Valor da turma fundadora: R$ 297 (depois dela, o curso passa a R$ 497). ${pag} São 20 vagas no total.`;
+  if (now >= t('2027-01-16T00:00:00-04:00'))
+    return `Pré-venda: R$ 247, só para quem está na lista de espera, até 17 de janeiro. Depois, R$ 297. ${pag} São 20 vagas no total.`;
+  return 'O valor é divulgado na abertura da pré-venda, em 16 de janeiro. Quem está na lista de espera compra primeiro e paga menos. Pagamento por Pix ou em até 6x no cartão. São 20 vagas no total.';
+}
+window.__priceText = priceText;
+(function(){ const el = document.getElementById('faqprice'); if (el) el.textContent = priceText(Date.now()); })();
+
 const PH = [
   { t: '2027-01-16T00:00:00-04:00', k: 'Pré-venda abre em', d: '16 de janeiro', s: 'Quem está na lista de espera compra primeiro e paga menos.' },
   { t: '2027-01-18T00:00:00-04:00', k: 'Pré-venda encerra em', d: '18 de janeiro', s: 'Valor de pré-venda só para quem está na lista. São 20 vagas no total.' },
