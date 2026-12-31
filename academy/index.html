@@ -11,7 +11,6 @@
 <meta property="og:url" content="https://riseagencia.com/academy/">
 <meta property="og:image" content="https://riseagencia.com/academy/og.png">
 <meta name="twitter:card" content="summary_large_image">
-
 <meta name="description" content="IA na prática, do zero ao ar. Entre na lista de espera da primeira turma da rise academy.">
 <style>/* ideia de layout: a página alterna dois mundos, preto rise e lavanda, e só o gradiente roxo carrega ênfase */
 :root{
@@ -837,7 +836,8 @@ html,body{overflow-x:clip}
       <details><summary>Como são as aulas?</summary><p>Aulas curtas com uma entrega no final e encontros ao vivo às terças, às 19h no horário de Manaus, para tirar dúvidas e revisar os projetos.</p></details>
       <details><summary>Como funciona o apoio?</summary><p>Além dos encontros ao vivo, a turma é dividida em grupos pequenos, acompanhados pela Joice e pelo André, para tirar dúvidas e revisar o seu projeto.</p></details>
       <details><summary>Quando começa?</summary><p>A primeira turma começa em 02 de fevereiro de 2027.</p></details>
-      <details><summary>Quanto custa?</summary><p id="faqprice">O valor é divulgado na abertura da pré-venda, em 16 de janeiro. Quem está na lista de espera compra primeiro e paga menos. São 20 vagas no total.</p></details>
+      <details><summary>Quanto custa?</summary><p id="faqprice">O valor é divulgado na abertura da pré-venda, em 16 de janeiro. Quem está na lista de espera compra primeiro e paga menos. São 20 vagas, por ordem de pagamento. Pagamento por Pix ou em até 6x no cartão. Garantia de 7 dias.</p></details>
+      <details><summary>Tem garantia?<p>Sim. Se nos primeiros 7 dias depois da compra você sentir que o curso não é para você, é só avisar e devolvemos o valor pago.</p></details>
       <details><summary>Para quem é o curso de sites?</summary><p>Para designers e freelancers que querem vender sites melhores, e para quem tem um negócio e quer um site que traga clientes.</p></details>
     </div>
   </div>
@@ -902,19 +902,20 @@ if (hero && !RM) hero.addEventListener('pointermove', e => {
 function priceText(now){
   const t = s => new Date(s).getTime();
   const pag = 'Pagamento por Pix ou em até 6x no cartão.';
+  const gar = 'Garantia de 7 dias.';
   if (now >= t('2027-01-18T00:00:00-04:00'))
-    return `Valor da turma fundadora: R$ 297 (depois dela, o curso passa a R$ 497). ${pag} São 20 vagas no total.`;
+    return `Se ainda houver vaga, o valor da turma fundadora é R$ 297 (depois dela, o curso passa a R$ 497). ${pag} ${gar} São 20 vagas no total, por ordem de pagamento.`;
   if (now >= t('2027-01-16T00:00:00-04:00'))
-    return `Pré-venda: R$ 247, só para quem está na lista de espera, até 17 de janeiro. Depois, R$ 297. ${pag} São 20 vagas no total.`;
-  return 'O valor é divulgado na abertura da pré-venda, em 16 de janeiro. Quem está na lista de espera compra primeiro e paga menos. Pagamento por Pix ou em até 6x no cartão. São 20 vagas no total.';
+    return `Pré-venda: R$ 247, só para quem está na lista de espera. São 20 vagas, por ordem de pagamento: quem paga primeiro entra. Se sobrar vaga, ela abre a R$ 297 em 18 de janeiro. ${pag} ${gar}`;
+  return 'O valor é divulgado na abertura da pré-venda, em 16 de janeiro. Quem está na lista de espera compra primeiro e paga menos. São 20 vagas, por ordem de pagamento. ' + pag + ' ' + gar;
 }
 window.__priceText = priceText;
 (function(){ const el = document.getElementById('faqprice'); if (el) el.textContent = priceText(Date.now()); })();
 
 const PH = [
   { t: '2027-01-16T00:00:00-04:00', k: 'Pré-venda abre em', d: '16 de janeiro', s: 'Quem está na lista de espera compra primeiro e paga menos.' },
-  { t: '2027-01-18T00:00:00-04:00', k: 'Pré-venda encerra em', d: '18 de janeiro', s: 'Valor de pré-venda só para quem está na lista. São 20 vagas no total.' },
-  { t: '2027-01-30T23:59:59-04:00', k: 'Inscrições encerram em', d: '30 de janeiro', s: 'Inscrições abertas de 18 a 30 de janeiro, enquanto houver vaga.' },
+  { t: '2027-01-18T00:00:00-04:00', k: 'Pré-venda encerra em', d: '18 de janeiro', s: 'Valor de pré-venda só para quem está na lista. 20 vagas, por ordem de pagamento.' },
+  { t: '2027-01-30T23:59:59-04:00', k: 'Inscrições encerram em', d: '30 de janeiro', s: 'Se sobrar vaga, as inscrições seguem de 18 a 30 de janeiro.' },
   { t: '2027-02-02T19:00:00-04:00', k: 'A turma começa em', d: '02 de fevereiro', s: 'Primeiro encontro ao vivo às 19h, no horário de Manaus.' }
 ];
 const cds = $$('[data-cd]');
